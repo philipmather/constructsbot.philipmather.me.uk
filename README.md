@@ -18,3 +18,10 @@ npm test
 npm run build
 node dist/cli.js check aws-cdk-lib@2.1.0
 ```
+
+## Dependencies
+
+- npm packages are exact versions in `package.json`, and `package-lock.json` holds an integrity hash for each one, which `npm ci` verifies.
+- GitHub Actions are pinned to full commit SHAs.
+- Node.js (`.node-version`) and the runner image are pinned by version, as they cannot be pinned by hash here. Update `.node-version` by hand.
+- Dependabot proposes npm and Actions updates weekly, after a 7-day cooldown.
