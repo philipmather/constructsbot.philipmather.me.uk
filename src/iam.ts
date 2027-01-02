@@ -34,13 +34,18 @@ function list(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [value];
 }
 
+/** Shows a reference the way `Fn::Sub` writes one. */
+function placeholder(name: string): string {
+  return '$' + `{${name}}`;
+}
+
 /** Turns the common intrinsic functions into readable text. */
 function render(value: unknown): string {
   if (typeof value === 'string') return value;
   if (!isRecord(value)) return UNRESOLVED;
-  if (typeof value.Ref === 'string') return `\${${value.Ref}}`;
+  if (typeof value.Ref === 'string') return placeholder(value.Ref);
   const getAtt = value['Fn::GetAtt'];
-  if (Array.isArray(getAtt)) return `\${${getAtt.join('.')}}`;
+  if (Array.isArray(getAtt)) return placeholder(getAtt.join('.'));
   const sub = value['Fn::Sub'];
   if (typeof sub === 'string') return sub;
   const join = value['Fn::Join'];
