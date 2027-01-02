@@ -26,3 +26,5 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Check our own aws-cdk-lib version
+        run: node dist/cli.js check "aws-cdk-lib@$(node -p "require('aws-cdk-lib/package.json').version")"

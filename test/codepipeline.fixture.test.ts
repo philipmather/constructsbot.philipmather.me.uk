@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { App } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { codePipelineFixture } from '../fixtures/codepipeline.js';
+import codePipelineFixture from '../fixtures/codepipeline.js';
 
 describe('CodePipeline fixture', () => {
   const outdir = mkdtempSync(join(tmpdir(), 'constructsbot-'));

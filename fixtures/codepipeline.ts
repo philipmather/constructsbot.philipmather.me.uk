@@ -10,7 +10,7 @@ import { CodePipeline, CodePipelineSource, ShellStep } from 'aws-cdk-lib/pipelin
  * The stack has no account or region, and imports nothing, so it synthesizes
  * without credentials or context lookups.
  */
-export function codePipelineFixture(app: App): Stack {
+export default function codePipelineFixture(app: App): Stack {
   const stack = new Stack(app, 'CodePipelineFixture');
 
   const bucket = (id: string, versioned: boolean) =>
