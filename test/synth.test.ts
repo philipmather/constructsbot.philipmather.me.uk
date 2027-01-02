@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { defaultExec, synthesize, type Exec } from '../src/synth.js';
+import { synthesize } from '../src/synth.js';
+import { defaultExec, type Exec } from '../src/workspace.js';
 
 const target = { name: 'aws-cdk-lib', version: '2.0.0' };
 const fixture = new URL('../fixtures/codepipeline.ts', import.meta.url).pathname;
