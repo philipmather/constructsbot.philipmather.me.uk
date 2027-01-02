@@ -11,7 +11,7 @@ ConstructsBot is a personal project. It is not affiliated with AWS or Construct 
 
 ## Develop
 
-Needs Node.js 22.12 or later.
+Needs Node.js 22.12 or later to run. Use the version in `.node-version` to develop.
 
 ```bash
 npm ci
