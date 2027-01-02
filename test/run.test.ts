@@ -7,6 +7,7 @@ function invoke(argv: string[], runtime = 'nodejs24.x', overrides: Partial<Depen
     log: (line) => output.push(line),
     error: (line) => output.push(line),
     today: new Date('2027-01-02T00:00:00Z'),
+    scan: () => [{ template: 'a', logicalId: 'Fn', rule: 'AwsSolutions-L1', severity: 'error', description: '' }],
     synthesize: () => [
       {
         file: 'a.template.json',
@@ -24,6 +25,7 @@ describe('run', () => {
     expect(code).toBe(0);
     expect(output).toContain('nodejs24.x  SUPPORTED  Fn');
     expect(output).toContain('not run');
+    expect(output).toContain('ERROR  AwsSolutions-L1  Fn');
     expect(output).toContain('without a sandbox');
   });
 
@@ -44,6 +46,20 @@ describe('run', () => {
       expect(output).toContain('Usage');
     },
   );
+
+  it('exits 1 for a high risk IAM finding', () => {
+    const Statement = { Effect: 'Allow', Action: 'iam:*', Resource: '*' };
+    const { code, output } = invoke(['check', 'aws-cdk-lib@2.0.0'], undefined, {
+      synthesize: () => [
+        {
+          file: 'a.template.json',
+          body: { Resources: { P: { Type: 'AWS::IAM::Policy', Properties: { PolicyDocument: { Statement } } } } },
+        },
+      ],
+    });
+    expect(code).toBe(1);
+    expect(output).toContain('CB-IAM-PASSROLE  P');
+  });
 
   it('strips control characters from names', () => {
     expect(invoke(['check', 'aws-cdk-lib@2.0.0'], 'x\u001b[2J').output).not.toContain('\u001b');
